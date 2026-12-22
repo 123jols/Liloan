@@ -25,7 +25,7 @@ h2{font-size:clamp(52px,8.6vw,150px)}p{margin:0;max-width:40ch;text-wrap:pretty}
 section{position:relative;height:200svh}section::before{content:"";position:absolute;inset:0;background:var(--c)}
 .st{position:sticky;z-index:2;top:0;height:100svh;padding:var(--g);display:grid;gap:var(--g)}.slot{min-height:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.nogl h1.sr{position:static;width:auto;height:auto;clip-path:none;font-size:30vw}.nogl :is(#w,#lab,.btn,.slot){display:none}
+.nogl :is(#w,#lab,#go,#go2){display:none}.nogl .slot{background:center/contain no-repeat}
 </style></head><body>
 <canvas id="w" aria-hidden="true"></canvas><div id="lab" aria-hidden="true"><span>Liloan, Cebu</span><span id="clock"></span></div>
 <main>
@@ -61,7 +61,7 @@ footer,#history{position:relative;opacity:.999;z-index:4}footer{background:#ef61
 .ar{display:flex;gap:4px;flex:none}.ar button{flex:none;width:52px;height:52px;border:0;background:#f2b632;color:var(--ink);cursor:pointer;display:grid;place-items:center}.ar button:hover{background:#fff}
 #coil{list-style:none;margin:0;padding:0 var(--g) 14px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--g);scrollbar-color:var(--paper) #0000}
 #coil li{flex:none;width:min(78vw,340px);scroll-snap-align:start}#coil canvas{display:block;width:100%;aspect-ratio:11/14}
-#coil .s{font-size:76px;margin:22px 0 10px;line-height:.85}#coil p{padding-right:30px;font-size:17px}.nogl #history :is(canvas,.bd,.ar){display:none}
+#coil .s{font-size:76px;margin:22px 0 10px;line-height:.85}#coil p{padding-right:30px;font-size:17px}.nogl .bd :is(.sw,.ct,#yr){display:none}
 @media(max-width:820px){.bd{grid-template-columns:minmax(0,1fr)}#how{min-height:0;font-size:17px}#yr{margin-top:6px}}
 </style>
 <section id="history" aria-label="History"><div class="in"><h2>How Liloan was made</h2>
@@ -401,5 +401,10 @@ const step=d=>$('coil').scrollBy({left:d*$('coil').firstElementChild.offsetWidth
 sm=story();hh=at(sm,cp,cq);frame(.016,true);id=requestAnimationFrame(loop);
 window.liloan={hold(){cancelAnimationFrame(id)},frame,R,make,build};
 }
-try{world()}catch(e){console.error(e);document.documentElement.classList.add('nogl')}
+try{world()}catch(e){console.error(e);document.documentElement.classList.add('nogl');
+/* no 3D on this device: show the stamps as pictures */
+const dir='assets/stamps/';for(const s of secs)s.querySelector('.slot').style.backgroundImage=`url(${dir+s.id}.webp)`;
+$('how').textContent='The parola in 1905, lit for the first time beside the round stone tower it replaced.';
+[$('live'),...document.querySelectorAll('#coil canvas')].forEach((c,i)=>{const m=new Image;m.onload=()=>c.getContext('2d').drawImage(m,0,0,c.width,c.height);m.src=dir+'h'+i+'.webp'});
+$('pv').onclick=()=>$('coil').scrollBy({left:-600,behavior:'smooth'});$('nx').onclick=()=>$('coil').scrollBy({left:600,behavior:'smooth'})}
 }</script></body></html>
